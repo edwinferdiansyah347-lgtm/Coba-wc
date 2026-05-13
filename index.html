@@ -1,0 +1,907 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sedot WC Pak Haji Udin – Tanah Laut</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --or: #f97316;
+  --or2: #ea6b0a;
+  --bg: #ffffff;
+  --dark: #0d1117;
+  --dark2: #161b22;
+  --gray: #f6f8fa;
+  --gray2: #eaeef2;
+  --text: #1c2128;
+  --muted: #57606a;
+  --wa: #25D366;
+  --radius: 16px;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden;}
+
+/* TOPBAR */
+.topbar{
+  background:var(--dark);
+  color:rgba(255,255,255,0.7);
+  font-size:12.5px;
+  padding:8px 32px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+  flex-wrap:wrap;
+}
+.topbar-left{display:flex;gap:20px;align-items:center;}
+.topbar-item{display:flex;align-items:center;gap:6px;}
+.topbar-right a{
+  background:var(--or);
+  color:white;
+  padding:5px 14px;
+  border-radius:50px;
+  font-size:12px;
+  font-weight:700;
+  text-decoration:none;
+}
+
+/* NAV */
+nav{
+  background:white;
+  padding:16px 32px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  position:sticky;
+  top:0;
+  z-index:200;
+  border-bottom:1px solid var(--gray2);
+  box-shadow:0 1px 8px rgba(0,0,0,0.06);
+}
+.nav-logo{display:flex;align-items:center;gap:12px;}
+.nav-logo-icon{
+  width:40px;height:40px;
+  background:var(--or);
+  border-radius:10px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:20px;
+}
+.nav-logo-text{font-family:'Syne',sans-serif;font-size:16px;font-weight:800;color:var(--dark);line-height:1.2;}
+.nav-logo-text span{color:var(--or);display:block;font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;}
+.nav-menu{display:flex;gap:32px;list-style:none;}
+.nav-menu a{font-size:13.5px;font-weight:600;color:var(--muted);text-decoration:none;transition:color .2s;}
+.nav-menu a:hover{color:var(--or);}
+.nav-actions{display:flex;gap:10px;align-items:center;}
+.nav-tel{font-size:13px;font-weight:700;color:var(--text);display:flex;align-items:center;gap:6px;}
+.btn-nav-wa{
+  background:var(--wa);color:white;
+  padding:9px 20px;border-radius:50px;
+  font-weight:700;font-size:13px;
+  text-decoration:none;
+  display:flex;align-items:center;gap:7px;
+  transition:all .2s;
+  box-shadow:0 4px 12px rgba(37,211,102,.3);
+}
+.btn-nav-wa:hover{transform:translateY(-2px);box-shadow:0 6px 18px rgba(37,211,102,.4);}
+
+/* HERO - SPLIT LAYOUT */
+.hero{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  min-height:88vh;
+}
+.hero-left{
+  background:var(--dark);
+  padding:80px 56px;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  position:relative;
+  overflow:hidden;
+}
+.hero-left::before{
+  content:'';
+  position:absolute;
+  width:400px;height:400px;
+  background:radial-gradient(circle,rgba(249,115,22,.18) 0%,transparent 70%);
+  top:-100px;right:-100px;
+  border-radius:50%;
+}
+.hero-right{
+  background:var(--gray);
+  padding:60px 48px;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  gap:16px;
+}
+.hero-tag{
+  display:inline-flex;align-items:center;gap:8px;
+  background:rgba(249,115,22,.15);
+  border:1px solid rgba(249,115,22,.3);
+  color:var(--or);
+  padding:6px 14px;border-radius:50px;
+  font-size:11.5px;font-weight:700;
+  letter-spacing:.8px;text-transform:uppercase;
+  margin-bottom:24px;width:fit-content;
+}
+.live-dot{
+  width:7px;height:7px;
+  background:var(--or);border-radius:50%;
+  animation:livepulse 1.5s infinite;
+}
+@keyframes livepulse{
+  0%,100%{box-shadow:0 0 0 0 rgba(249,115,22,.5)}
+  50%{box-shadow:0 0 0 6px rgba(249,115,22,0)}
+}
+.hero h1{
+  font-family:'Syne',sans-serif;
+  font-size:clamp(36px,4.5vw,56px);
+  color:white;
+  line-height:1.1;
+  margin-bottom:20px;
+  font-weight:800;
+}
+.hero h1 em{color:var(--or);font-style:normal;}
+.hero-desc{
+  font-size:15px;color:rgba(255,255,255,.6);
+  line-height:1.75;margin-bottom:36px;max-width:400px;
+}
+.hero-btns{display:flex;gap:12px;flex-wrap:wrap;}
+.btn-hero-main{
+  background:var(--or);color:white;
+  padding:14px 28px;border-radius:50px;
+  font-weight:700;font-size:14px;
+  text-decoration:none;
+  display:flex;align-items:center;gap:8px;
+  transition:all .2s;
+  box-shadow:0 8px 24px rgba(249,115,22,.4);
+}
+.btn-hero-main:hover{transform:translateY(-3px);box-shadow:0 12px 32px rgba(249,115,22,.5);}
+.btn-hero-ghost{
+  background:rgba(255,255,255,.08);color:white;
+  padding:14px 24px;border-radius:50px;
+  font-weight:600;font-size:14px;
+  text-decoration:none;
+  border:1.5px solid rgba(255,255,255,.2);
+  transition:all .2s;
+}
+.btn-hero-ghost:hover{background:rgba(255,255,255,.15);}
+
+/* RIGHT SIDE CARDS */
+.info-card{
+  background:white;
+  border-radius:var(--radius);
+  padding:20px 22px;
+  box-shadow:0 2px 12px rgba(0,0,0,.07);
+  display:flex;gap:14px;align-items:center;
+  border:1.5px solid var(--gray2);
+  transition:all .2s;
+}
+.info-card:hover{border-color:var(--or);transform:translateX(4px);}
+.ic-icon{
+  width:48px;height:48px;
+  border-radius:12px;
+  background:var(--gray);
+  display:flex;align-items:center;justify-content:center;
+  font-size:22px;flex-shrink:0;
+}
+.ic-label{font-size:11px;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.5px;margin-bottom:4px;}
+.ic-value{font-size:15px;font-weight:700;color:var(--text);}
+.ic-value span{color:var(--or);}
+.cta-card{
+  background:var(--or);
+  border-radius:var(--radius);
+  padding:22px;
+  text-align:center;
+}
+.cta-card p{color:rgba(255,255,255,.85);font-size:13px;margin-bottom:12px;}
+.cta-card a{
+  display:block;
+  background:white;color:var(--or2);
+  padding:12px;border-radius:50px;
+  font-weight:800;font-size:14px;
+  text-decoration:none;
+  transition:all .2s;
+}
+.cta-card a:hover{transform:scale(1.03);}
+
+/* STATS ROW */
+.stats-row{
+  background:var(--dark2);
+  padding:32px;
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:0;
+}
+.stat-item{
+  text-align:center;
+  padding:8px 16px;
+  border-right:1px solid rgba(255,255,255,.07);
+}
+.stat-item:last-child{border-right:none;}
+.stat-num{font-family:'Syne',sans-serif;font-size:36px;font-weight:800;color:var(--or);line-height:1;}
+.stat-label{font-size:11.5px;color:rgba(255,255,255,.5);margin-top:5px;font-weight:500;text-transform:uppercase;letter-spacing:.5px;}
+
+/* SECTIONS */
+.sec{padding:80px 32px;}
+.sec-gray{background:var(--gray);}
+.wrap{max-width:960px;margin:0 auto;}
+.sec-eyebrow{
+  display:inline-flex;align-items:center;gap:8px;
+  font-size:11px;font-weight:700;
+  color:var(--or);text-transform:uppercase;letter-spacing:1.5px;
+  margin-bottom:12px;
+}
+.sec-eyebrow::before{content:'';width:24px;height:2px;background:var(--or);}
+h2{font-family:'Syne',sans-serif;font-size:clamp(30px,4vw,44px);font-weight:800;color:var(--dark);line-height:1.15;margin-bottom:12px;}
+.sec-sub{font-size:15px;color:var(--muted);line-height:1.7;max-width:520px;margin-bottom:48px;}
+
+/* LAYANAN - BENTO GRID */
+.bento{
+  display:grid;
+  grid-template-columns:1fr 1fr 1fr;
+  grid-template-rows:auto auto;
+  gap:14px;
+}
+.bento-card{
+  background:white;
+  border-radius:20px;
+  padding:28px;
+  border:1.5px solid var(--gray2);
+  transition:all .3s;
+  position:relative;
+  overflow:hidden;
+}
+.bento-card:hover{border-color:var(--or);box-shadow:0 8px 32px rgba(249,115,22,.12);transform:translateY(-4px);}
+.bento-card.featured{
+  grid-column:span 2;
+  background:var(--dark);
+  border-color:transparent;
+  color:white;
+}
+.bento-card.featured h3{color:white;}
+.bento-card.featured p{color:rgba(255,255,255,.6);}
+.bento-icon{font-size:36px;margin-bottom:16px;display:block;}
+.bento-card h3{font-family:'Syne',sans-serif;font-size:18px;font-weight:800;margin-bottom:8px;color:var(--dark);}
+.bento-card p{font-size:13.5px;color:var(--muted);line-height:1.65;}
+.bento-price{
+  margin-top:16px;
+  display:inline-flex;align-items:center;gap:6px;
+  background:rgba(249,115,22,.1);
+  color:var(--or);
+  font-weight:700;font-size:13px;
+  padding:5px 12px;border-radius:50px;
+  border:1px solid rgba(249,115,22,.2);
+}
+.bento-badge{
+  position:absolute;top:18px;right:18px;
+  background:var(--or);color:white;
+  font-size:10px;font-weight:700;
+  padding:4px 10px;border-radius:20px;
+  letter-spacing:.5px;text-transform:uppercase;
+}
+
+/* PROSES - HORIZONTAL TIMELINE */
+.timeline{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:0;
+  position:relative;
+  margin-top:48px;
+}
+.timeline::before{
+  content:'';
+  position:absolute;
+  top:28px;left:12.5%;right:12.5%;
+  height:2px;
+  background:linear-gradient(90deg,var(--or),var(--or2),transparent);
+}
+.tl-step{text-align:center;padding:0 16px;}
+.tl-num{
+  width:56px;height:56px;
+  background:var(--or);
+  border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Syne',sans-serif;
+  font-size:22px;font-weight:800;color:white;
+  margin:0 auto 20px;
+  box-shadow:0 6px 18px rgba(249,115,22,.35);
+  position:relative;z-index:1;
+}
+.tl-step h4{font-family:'Syne',sans-serif;font-size:14px;font-weight:800;color:var(--dark);margin-bottom:8px;}
+.tl-step p{font-size:12.5px;color:var(--muted);line-height:1.55;}
+
+/* KEUNGGULAN - LIST STYLE */
+.kgn-list{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+.kgn-item{
+  display:flex;gap:14px;align-items:flex-start;
+  background:white;
+  border-radius:14px;padding:18px 20px;
+  border:1.5px solid var(--gray2);
+  transition:all .2s;
+}
+.kgn-item:hover{border-color:var(--or);background:rgba(249,115,22,.02);}
+.kgn-num{
+  width:32px;height:32px;flex-shrink:0;
+  background:var(--or);
+  border-radius:8px;
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Syne',sans-serif;
+  font-size:14px;font-weight:800;color:white;
+}
+.kgn-item h4{font-size:14px;font-weight:700;color:var(--dark);margin-bottom:4px;}
+.kgn-item p{font-size:13px;color:var(--muted);line-height:1.5;}
+
+/* TESTIMONI - CARD STYLE */
+.testi-wrap{
+  display:grid;
+  grid-template-columns:1fr 1fr 1fr;
+  gap:16px;
+}
+.t-card{
+  background:white;
+  border-radius:20px;
+  padding:26px;
+  border:1.5px solid var(--gray2);
+  transition:all .2s;
+  position:relative;
+}
+.t-card:hover{border-color:var(--or);box-shadow:0 6px 24px rgba(249,115,22,.1);}
+.t-card.featured-t{
+  background:var(--dark);
+  grid-column:span 1;
+  border-color:transparent;
+}
+.t-stars{color:#f59e0b;font-size:13px;margin-bottom:14px;letter-spacing:1px;}
+.t-text{font-size:13.5px;color:var(--muted);line-height:1.7;margin-bottom:18px;font-style:italic;}
+.t-card.featured-t .t-text{color:rgba(255,255,255,.6);}
+.t-author{display:flex;align-items:center;gap:11px;}
+.t-avatar{
+  width:38px;height:38px;border-radius:50%;
+  background:var(--or);
+  display:flex;align-items:center;justify-content:center;
+  font-weight:800;font-size:14px;color:white;flex-shrink:0;
+}
+.t-name{font-size:13px;font-weight:700;color:var(--dark);}
+.t-card.featured-t .t-name{color:white;}
+.t-loc{font-size:11.5px;color:var(--muted);}
+.t-bigquote{
+  font-family:'Syne',sans-serif;font-size:80px;
+  color:rgba(249,115,22,.1);
+  position:absolute;top:12px;right:18px;
+  line-height:1;
+}
+.t-card.featured-t .t-bigquote{color:rgba(249,115,22,.2);}
+
+/* SOSMED STRIP */
+.sosmed-strip{
+  background:var(--dark);
+  padding:40px 32px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:20px;
+  flex-wrap:wrap;
+}
+.sosmed-left h3{font-family:'Syne',sans-serif;font-size:22px;font-weight:800;color:white;margin-bottom:6px;}
+.sosmed-left p{font-size:13.5px;color:rgba(255,255,255,.5);}
+.sosmed-btns{display:flex;gap:10px;flex-wrap:wrap;}
+.btn-sosmed{
+  display:flex;align-items:center;gap:8px;
+  padding:10px 20px;border-radius:50px;
+  font-weight:700;font-size:13px;
+  text-decoration:none;transition:all .2s;
+}
+.btn-fb{background:rgba(24,119,242,.15);color:#4299e1;border:1.5px solid rgba(24,119,242,.3);}
+.btn-ig{background:rgba(225,48,108,.15);color:#f687b3;border:1.5px solid rgba(225,48,108,.3);}
+.btn-fb:hover,.btn-ig:hover{transform:translateY(-2px);}
+
+/* FORM KONTAK */
+.kontak-grid{
+  display:grid;
+  grid-template-columns:1.2fr 1fr;
+  gap:32px;
+  align-items:start;
+}
+.form-box{
+  background:white;
+  border-radius:24px;
+  padding:36px;
+  border:1.5px solid var(--gray2);
+  box-shadow:0 4px 20px rgba(0,0,0,.05);
+}
+.form-box h3{font-family:'Syne',sans-serif;font-size:22px;font-weight:800;color:var(--dark);margin-bottom:6px;}
+.form-box p{font-size:13.5px;color:var(--muted);margin-bottom:28px;}
+.fg{margin-bottom:16px;}
+.fl{font-size:11.5px;font-weight:700;color:var(--text);text-transform:uppercase;letter-spacing:.5px;margin-bottom:7px;display:block;}
+.fi,.fta,.fs{
+  width:100%;
+  background:var(--gray);
+  border:1.5px solid var(--gray2);
+  border-radius:10px;
+  padding:11px 14px;
+  color:var(--text);
+  font-family:'DM Sans',sans-serif;
+  font-size:14px;
+  outline:none;
+  transition:border-color .2s;
+}
+.fi:focus,.fta:focus,.fs:focus{border-color:var(--or);background:white;}
+.fta{height:96px;resize:vertical;}
+.fs option{background:white;}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+.btn-send{
+  width:100%;
+  background:var(--or);color:white;
+  border:none;border-radius:50px;
+  padding:13px;
+  font-family:'DM Sans',sans-serif;
+  font-weight:700;font-size:14px;
+  cursor:pointer;
+  display:flex;align-items:center;justify-content:center;gap:9px;
+  transition:all .2s;
+  box-shadow:0 6px 18px rgba(249,115,22,.35);
+  margin-top:6px;
+}
+.btn-send:hover{transform:translateY(-2px);box-shadow:0 10px 28px rgba(249,115,22,.45);}
+
+.kontak-sidebar{display:flex;flex-direction:column;gap:12px;}
+.ks-item{
+  background:white;
+  border-radius:14px;padding:18px 20px;
+  border:1.5px solid var(--gray2);
+  display:flex;gap:14px;align-items:flex-start;
+  transition:all .2s;
+}
+.ks-item:hover{border-color:var(--or);}
+.ks-icon{font-size:24px;flex-shrink:0;}
+.ks-item h4{font-size:13px;font-weight:700;color:var(--dark);margin-bottom:4px;}
+.ks-item p{font-size:13px;color:var(--muted);line-height:1.5;}
+.ks-item a{color:var(--or);text-decoration:none;font-weight:700;}
+.map-mock{
+  background:var(--gray);
+  border-radius:14px;height:160px;
+  display:flex;align-items:center;justify-content:center;
+  border:1.5px solid var(--gray2);
+  color:var(--muted);font-size:13px;gap:8px;
+  margin-top:4px;
+}
+
+/* BIG CTA */
+.big-cta{
+  background:var(--or);
+  padding:72px 32px;
+  text-align:center;
+  position:relative;overflow:hidden;
+}
+.big-cta::before{
+  content:'🚨';font-size:240px;
+  position:absolute;top:-40px;left:-30px;
+  opacity:.07;pointer-events:none;
+}
+.big-cta h2{font-family:'Syne',sans-serif;font-size:clamp(36px,6vw,60px);font-weight:800;color:white;margin-bottom:14px;}
+.big-cta p{color:rgba(255,255,255,.85);font-size:16px;max-width:460px;margin:0 auto 32px;}
+.cta-group{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;}
+.btn-cta-wa{
+  background:white;color:var(--or2);
+  padding:16px 36px;border-radius:50px;
+  font-weight:800;font-size:15px;
+  text-decoration:none;
+  display:inline-flex;align-items:center;gap:10px;
+  transition:all .2s;
+  box-shadow:0 8px 28px rgba(0,0,0,.15);
+}
+.btn-cta-wa:hover{transform:scale(1.04);}
+.btn-cta-tel{
+  background:rgba(255,255,255,.15);color:white;
+  padding:16px 30px;border-radius:50px;
+  font-weight:700;font-size:15px;
+  text-decoration:none;
+  display:inline-flex;align-items:center;gap:10px;
+  border:2px solid rgba(255,255,255,.35);
+  transition:all .2s;
+}
+.btn-cta-tel:hover{background:rgba(255,255,255,.25);}
+
+/* FOOTER */
+footer{background:var(--dark);padding:52px 32px 28px;}
+.ft-grid{
+  max-width:960px;margin:0 auto;
+  display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:40px;
+  margin-bottom:36px;
+}
+.ft-brand{font-family:'Syne',sans-serif;font-size:20px;font-weight:800;color:white;margin-bottom:10px;}
+.ft-brand span{color:var(--or);}
+.ft-desc{font-size:13px;color:rgba(255,255,255,.4);line-height:1.65;max-width:240px;}
+.ft-col h5{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:rgba(255,255,255,.4);margin-bottom:14px;}
+.ft-col ul{list-style:none;display:flex;flex-direction:column;gap:9px;}
+.ft-col ul li a{font-size:13px;color:rgba(255,255,255,.55);text-decoration:none;transition:color .2s;}
+.ft-col ul li a:hover{color:var(--or);}
+.ft-bottom{
+  max-width:960px;margin:0 auto;
+  padding-top:24px;
+  border-top:1px solid rgba(255,255,255,.07);
+  display:flex;justify-content:space-between;align-items:center;
+  flex-wrap:wrap;gap:8px;
+  font-size:12px;color:rgba(255,255,255,.3);
+}
+.ft-bottom a{color:var(--or);text-decoration:none;}
+
+/* WA FLOAT */
+.wa-float{
+  position:fixed;bottom:24px;right:24px;z-index:999;
+  background:var(--wa);color:white;
+  width:56px;height:56px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-size:24px;text-decoration:none;
+  box-shadow:0 8px 24px rgba(37,211,102,.45);
+  animation:wabounce 2.5s infinite;
+}
+.wa-tip{
+  position:fixed;bottom:90px;right:24px;z-index:998;
+  background:white;color:#1a1a1a;
+  font-size:12px;font-weight:700;
+  padding:8px 14px;border-radius:10px;
+  box-shadow:0 4px 16px rgba(0,0,0,.15);
+  white-space:nowrap;
+}
+.wa-tip::after{
+  content:'';position:absolute;
+  bottom:-5px;right:18px;
+  width:10px;height:10px;
+  background:white;transform:rotate(45deg);
+}
+@keyframes wabounce{
+  0%,100%{transform:translateY(0)}
+  50%{transform:translateY(-7px)}
+}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+  .hero{grid-template-columns:1fr;}
+  .hero-right{display:none;}
+  .hero-left{padding:60px 28px;}
+  .stats-row{grid-template-columns:repeat(2,1fr);}
+  .bento{grid-template-columns:1fr;}
+  .bento-card.featured{grid-column:span 1;}
+  .timeline{grid-template-columns:repeat(2,1fr);}
+  .timeline::before{display:none;}
+  .kgn-list{grid-template-columns:1fr;}
+  .testi-wrap{grid-template-columns:1fr;}
+  .kontak-grid{grid-template-columns:1fr;}
+  .ft-grid{grid-template-columns:1fr;gap:24px;}
+  .ft-bottom{flex-direction:column;text-align:center;}
+  .nav-menu{display:none;}
+  .nav-tel{display:none;}
+  .sosmed-strip{flex-direction:column;text-align:center;}
+  .row2{grid-template-columns:1fr;}
+}
+</style>
+</head>
+<body>
+
+<!-- TOPBAR -->
+<div class="topbar">
+  <div class="topbar-left">
+    <div class="topbar-item">📍 Melayani Se-Tanah Laut & Tanah Bumbu</div>
+    <div class="topbar-item">🕐 Buka 24 Jam / 7 Hari</div>
+    <div class="topbar-item">⚡ Respon &lt; 30 Menit</div>
+  </div>
+  <div class="topbar-right">
+    <a href="https://wa.me/6281234567890" target="_blank">Chat WA Sekarang →</a>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">
+    <div class="nav-logo-icon">🚽</div>
+    <div class="nav-logo-text">
+      Sedot WC Pak Haji Udin
+      <span>Tanah Laut · Est. 2014</span>
+    </div>
+  </div>
+  <ul class="nav-menu">
+    <li><a href="#layanan">Layanan</a></li>
+    <li><a href="#proses">Cara Kerja</a></li>
+    <li><a href="#testimoni">Testimoni</a></li>
+    <li><a href="#kontak">Kontak</a></li>
+  </ul>
+  <div class="nav-actions">
+    <div class="nav-tel">📞 0812-3456-7890</div>
+    <a href="https://wa.me/6281234567890" class="btn-nav-wa" target="_blank">💬 Chat WA</a>
+  </div>
+</nav>
+
+<!-- HERO SPLIT -->
+<div class="hero">
+  <div class="hero-left">
+    <div class="hero-tag"><span class="live-dot"></span> Online & Siap Melayani</div>
+    <h1>Solusi Cepat<br>untuk <em>Semua</em><br>Masalah Sanitasi</h1>
+    <p class="hero-desc">WC mampet, septic tank penuh, sumur bor bermasalah — kami hadir dalam 30 menit, 24 jam sehari, 7 hari seminggu. Sudah dipercaya 500+ pelanggan di Tanah Laut.</p>
+    <div class="hero-btns">
+      <a href="https://wa.me/6281234567890?text=Darurat!%20Saya%20butuh%20sedot%20WC" class="btn-hero-main" target="_blank">🚨 Hubungi Sekarang</a>
+      <a href="#layanan" class="btn-hero-ghost">Lihat Layanan ↓</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="info-card">
+      <div class="ic-icon">⚡</div>
+      <div>
+        <div class="ic-label">Waktu Respon</div>
+        <div class="ic-value"><span>Kurang dari 30 Menit</span></div>
+      </div>
+    </div>
+    <div class="info-card">
+      <div class="ic-icon">🕐</div>
+      <div>
+        <div class="ic-label">Jam Operasional</div>
+        <div class="ic-value">24 Jam · 7 Hari Seminggu</div>
+      </div>
+    </div>
+    <div class="info-card">
+      <div class="ic-icon">📍</div>
+      <div>
+        <div class="ic-label">Area Layanan</div>
+        <div class="ic-value">Se-Tanah Laut & Tanah Bumbu</div>
+      </div>
+    </div>
+    <div class="info-card">
+      <div class="ic-icon">🛡️</div>
+      <div>
+        <div class="ic-label">Garansi Kerja</div>
+        <div class="ic-value"><span>7 Hari</span> · Tidak ada biaya tambahan</div>
+      </div>
+    </div>
+    <div class="info-card">
+      <div class="ic-icon">💰</div>
+      <div>
+        <div class="ic-label">Harga Mulai</div>
+        <div class="ic-value"><span>Rp 150.000</span> · Transparan & Bersahabat</div>
+      </div>
+    </div>
+    <div class="cta-card">
+      <p>Tanya dulu gratis, tidak ada kewajiban!</p>
+      <a href="https://wa.me/6281234567890?text=Halo%2C%20saya%20mau%20tanya%20harga" target="_blank">💬 Tanya Harga via WA</a>
+    </div>
+  </div>
+</div>
+
+<!-- STATS -->
+<div class="stats-row">
+  <div class="stat-item"><div class="stat-num">500+</div><div class="stat-label">Pelanggan Puas</div></div>
+  <div class="stat-item"><div class="stat-num">10+</div><div class="stat-label">Tahun Pengalaman</div></div>
+  <div class="stat-item"><div class="stat-num">24/7</div><div class="stat-label">Siap Melayani</div></div>
+  <div class="stat-item"><div class="stat-num">7 Hari</div><div class="stat-label">Garansi Kerja</div></div>
+</div>
+
+<!-- LAYANAN BENTO -->
+<section class="sec" id="layanan">
+  <div class="wrap">
+    <div class="sec-eyebrow">Layanan Kami</div>
+    <h2>Semua Masalah Sanitasi<br>Kami Selesaikan</h2>
+    <p class="sec-sub">Dari WC mampet darurat hingga perawatan rutin, kami punya solusi untuk semua kebutuhan sanitasi rumah dan kantor.</p>
+    <div class="bento">
+      <div class="bento-card featured">
+        <div class="bento-badge">Paling Diminati</div>
+        <span class="bento-icon">🚽</span>
+        <h3>Sedot WC & Septic Tank</h3>
+        <p>Pengosongan septic tank penuh dan WC mampet total. Dikerjakan cepat, bersih, tanpa bau berlebihan. Cocok untuk rumah, ruko, hingga gedung.</p>
+        <div class="bento-price">💰 Mulai Rp 300.000</div>
+      </div>
+      <div class="bento-card">
+        <span class="bento-icon">💧</span>
+        <h3>Sumur Bor & Pompa</h3>
+        <p>Pembuatan sumur bor baru, perbaikan pompa rusak, instalasi lengkap.</p>
+        <div class="bento-price">Mulai Rp 500.000</div>
+      </div>
+      <div class="bento-card">
+        <span class="bento-icon">🔧</span>
+        <h3>Saluran Tersumbat</h3>
+        <p>Buka sumbatan dapur, kamar mandi, dan got. Alat modern anti merusak pipa.</p>
+        <div class="bento-price">Mulai Rp 150.000</div>
+      </div>
+      <div class="bento-card">
+        <span class="bento-icon">🏢</span>
+        <h3>Gedung & Kantor</h3>
+        <p>Ruko, kantor, masjid, sekolah. Tersedia paket kontrak perawatan rutin.</p>
+        <div class="bento-price">Hubungi untuk harga</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROSES -->
+<section class="sec sec-gray" id="proses">
+  <div class="wrap">
+    <div class="sec-eyebrow">Cara Kerja</div>
+    <h2>Proses Mudah,<br>Masalah Cepat Beres</h2>
+    <div class="timeline">
+      <div class="tl-step">
+        <div class="tl-num">1</div>
+        <h4>Hubungi Kami</h4>
+        <p>Chat WA atau telepon. Ceritakan masalahnya, kami langsung respon.</p>
+      </div>
+      <div class="tl-step">
+        <div class="tl-num">2</div>
+        <h4>Sepakati Harga</h4>
+        <p>Harga disepakati dulu. Tidak ada biaya kejutan setelah selesai.</p>
+      </div>
+      <div class="tl-step">
+        <div class="tl-num">3</div>
+        <h4>Tim Berangkat</h4>
+        <p>Tim berangkat dalam 30 menit dengan armada dan peralatan lengkap.</p>
+      </div>
+      <div class="tl-step">
+        <div class="tl-num">4</div>
+        <h4>Beres & Bergaransi</h4>
+        <p>Pekerjaan selesai bersih. Garansi 7 hari untuk ketenangan pikiran sampean.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- KEUNGGULAN -->
+<section class="sec">
+  <div class="wrap">
+    <div class="sec-eyebrow">Kenapa Pilih Kami</div>
+    <h2>Bukan Sekadar Sedot<br>dan Pergi</h2>
+    <p class="sec-sub">Kami pastikan masalah sampean benar-benar selesai, bukan cuma sementara.</p>
+    <div class="kgn-list">
+      <div class="kgn-item"><div class="kgn-num">1</div><div><h4>Respon 30 Menit</h4><p>Begitu WA masuk, kami langsung koordinasi dan berangkat ke lokasi sampean.</p></div></div>
+      <div class="kgn-item"><div class="kgn-num">2</div><div><h4>Siap 24 Jam</h4><p>Tengah malam, hari libur, lebaran — kami tetap ada dan siap berangkat.</p></div></div>
+      <div class="kgn-item"><div class="kgn-num">3</div><div><h4>Harga Transparan</h4><p>Tidak ada biaya tersembunyi. Semua disepakati sebelum pekerjaan dimulai.</p></div></div>
+      <div class="kgn-item"><div class="kgn-num">4</div><div><h4>Garansi 7 Hari</h4><p>Bermasalah lagi dalam 7 hari? Kami datang ulang tanpa biaya tambahan.</p></div></div>
+      <div class="kgn-item"><div class="kgn-num">5</div><div><h4>Armada Modern</h4><p>Truk sedot kapasitas besar, alat bor terbaru, peralatan terawat dan lengkap.</p></div></div>
+      <div class="kgn-item"><div class="kgn-num">6</div><div><h4>Berpengalaman 10 Tahun</h4><p>Sudah melayani 500+ pelanggan dari rumah tangga hingga perusahaan besar.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONI -->
+<section class="sec sec-gray" id="testimoni">
+  <div class="wrap">
+    <div class="sec-eyebrow">Testimoni</div>
+    <h2>Kata Mereka yang<br>Sudah Pakai Jasa Kami</h2>
+    <p class="sec-sub">Kepuasan pelanggan adalah prioritas utama kami sejak 2014.</p>
+    <div class="testi-wrap">
+      <div class="t-card">
+        <div class="t-bigquote">"</div>
+        <div class="t-stars">★★★★★</div>
+        <p class="t-text">Tengah malam WC mampet parah. Telepon Pak Udin langsung datang kurang dari 1 jam. Bersih, cepat, harga sesuai. Sangat recommended!</p>
+        <div class="t-author">
+          <div class="t-avatar">R</div>
+          <div><div class="t-name">Hj. Rahmah</div><div class="t-loc">📍 Pelaihari, Tanah Laut</div></div>
+        </div>
+      </div>
+      <div class="t-card featured-t">
+        <div class="t-bigquote">"</div>
+        <div class="t-stars">★★★★★</div>
+        <p class="t-text">Sudah langganan 3 tahun untuk septic tank kantor. Selalu on time, profesional, dan harga tetap bersahabat. Terpercaya!</p>
+        <div class="t-author">
+          <div class="t-avatar">A</div>
+          <div><div class="t-name">Pak Andi</div><div class="t-loc">📍 Ruko Bati-Bati</div></div>
+        </div>
+      </div>
+      <div class="t-card">
+        <div class="t-bigquote">"</div>
+        <div class="t-stars">★★★★★</div>
+        <p class="t-text">Masjid kami rutin pakai jasa Pak Udin tiap 6 bulan. Hasilnya memuaskan, tidak ada bau, dan dikerjakan dengan sopan.</p>
+        <div class="t-author">
+          <div class="t-avatar">H</div>
+          <div><div class="t-name">Ust. Hamid</div><div class="t-loc">📍 Masjid Al-Ikhlas, Kurau</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SOSMED STRIP -->
+<div class="sosmed-strip">
+  <div class="sosmed-left">
+    <h3>Ikuti Kami di Sosial Media</h3>
+    <p>Lihat hasil kerja, promo, dan tips merawat sanitasi rumah</p>
+  </div>
+  <div class="sosmed-btns">
+    <a href="#" class="btn-sosmed btn-fb" target="_blank">📘 Facebook</a>
+    <a href="#" class="btn-sosmed btn-ig" target="_blank">📸 Instagram</a>
+  </div>
+</div>
+
+<!-- BIG CTA -->
+<div class="big-cta">
+  <h2>WC Mampet Sekarang?</h2>
+  <p>Jangan tunggu lama. Chat atau telepon kami — kami siap berangkat dalam 30 menit ke lokasi sampean.</p>
+  <div class="cta-group">
+    <a href="https://wa.me/6281234567890?text=Halo%2C%20saya%20butuh%20bantuan%20sekarang!" class="btn-cta-wa" target="_blank">💬 Chat WhatsApp</a>
+    <a href="tel:081234567890" class="btn-cta-tel">📞 0812-3456-7890</a>
+  </div>
+</div>
+
+<!-- KONTAK -->
+<section class="sec" id="kontak">
+  <div class="wrap">
+    <div class="sec-eyebrow">Hubungi Kami</div>
+    <h2>Ada Pertanyaan?<br>Kami Siap Membantu</h2>
+    <p class="sec-sub">Isi form di bawah atau langsung hubungi kami lewat WhatsApp.</p>
+    <div class="kontak-grid">
+      <div class="form-box">
+        <h3>Kirim Pesan</h3>
+        <p>Kami akan balas dalam beberapa menit via WhatsApp.</p>
+        <div class="row2">
+          <div class="fg"><label class="fl">Nama</label><input type="text" class="fi" placeholder="Nama sampean..."></div>
+          <div class="fg"><label class="fl">Nomor WA</label><input type="text" class="fi" placeholder="08xx-xxxx-xxxx"></div>
+        </div>
+        <div class="fg">
+          <label class="fl">Jenis Layanan</label>
+          <select class="fs">
+            <option>Sedot WC / Septic Tank</option>
+            <option>Sumur Bor / Pompa Air</option>
+            <option>Saluran Tersumbat</option>
+            <option>Gedung / Kantor</option>
+            <option>Lainnya</option>
+          </select>
+        </div>
+        <div class="fg"><label class="fl">Keterangan</label><textarea class="fta" placeholder="Ceritakan masalahnya..."></textarea></div>
+        <button class="btn-send">📨 Kirim Pesan</button>
+      </div>
+      <div class="kontak-sidebar">
+        <div class="ks-item"><div class="ks-icon">💬</div><div><h4>WhatsApp</h4><p><a href="https://wa.me/6281234567890">0812-3456-7890</a><br>Chat langsung, respon cepat</p></div></div>
+        <div class="ks-item"><div class="ks-icon">📞</div><div><h4>Telepon</h4><p><a href="tel:081234567890">0812-3456-7890</a><br>Bisa telepon 24 jam</p></div></div>
+        <div class="ks-item"><div class="ks-icon">📍</div><div><h4>Area Layanan</h4><p>Pelaihari · Bati-Bati · Tambang Ulang · Kurau · Jorong · Kintap · Se-Tanah Laut</p></div></div>
+        <div class="ks-item"><div class="ks-icon">🕐</div><div><h4>Jam Operasional</h4><p>Senin – Minggu, 24 Jam<br>Termasuk Hari Libur</p></div></div>
+        <div class="map-mock">🗺️ Google Maps (terintegrasi)</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="ft-grid">
+    <div>
+      <div class="ft-brand">Sedot WC <span>Pak Haji Udin</span></div>
+      <p class="ft-desc">Jasa sedot WC, sumur bor, dan saluran tersumbat terpercaya di Tanah Laut sejak 2014. Cepat, bersih, bergaransi.</p>
+    </div>
+    <div class="ft-col">
+      <h5>Layanan</h5>
+      <ul>
+        <li><a href="#">Sedot WC</a></li>
+        <li><a href="#">Sumur Bor</a></li>
+        <li><a href="#">Saluran Tersumbat</a></li>
+        <li><a href="#">Gedung & Kantor</a></li>
+      </ul>
+    </div>
+    <div class="ft-col">
+      <h5>Navigasi</h5>
+      <ul>
+        <li><a href="#">Beranda</a></li>
+        <li><a href="#layanan">Layanan</a></li>
+        <li><a href="#testimoni">Testimoni</a></li>
+        <li><a href="#kontak">Kontak</a></li>
+      </ul>
+    </div>
+    <div class="ft-col">
+      <h5>Kontak</h5>
+      <ul>
+        <li><a href="#">💬 WhatsApp</a></li>
+        <li><a href="#">📞 Telepon</a></li>
+        <li><a href="#">📘 Facebook</a></li>
+        <li><a href="#">📸 Instagram</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="ft-bottom">
+    <span>© 2025 Sedot WC Pak Haji Udin · Tanah Laut, Kalimantan Selatan</span>
+    <span>Dibuat dengan ❤️ untuk <a href="#">UMKM Lokal</a></span>
+  </div>
+</footer>
+
+<div class="wa-tip">💬 Chat sekarang, respon cepat!</div>
+<a href="https://wa.me/6281234567890" class="wa-float" target="_blank">💬</a>
+
+</body>
+</html>
