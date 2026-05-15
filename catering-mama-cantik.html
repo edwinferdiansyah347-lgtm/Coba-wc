@@ -1,0 +1,1128 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Catering Mama Cantik Pelaihari - Sajian Lezat untuk Momen Spesial Anda. Nasi Kotak, Prasmanan, Snack Box. Hubungi kami sekarang!">
+  <title>Catering Mama Cantik | Pelaihari – Sajian Terbaik untuk Acara Anda</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,800;1,400&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    /* =============================================
+       CSS VARIABLES
+    ============================================= */
+    :root {
+      --red:       #C0392B;
+      --red2:      #E74C3C;
+      --orange:    #E67E22;
+      --orange2:   #F39C12;
+      --green:     #27AE60;
+      --gold:      #F1C40F;
+      --dark:      #1C0A00;
+      --brown:     #2C1810;
+      --cream:     #FFF8F0;
+      --white:     #FFFFFF;
+      --gray:      #F5F5F5;
+      --muted:     #888888;
+      --text:      #333333;
+      --grad:      linear-gradient(135deg, #C0392B 0%, #E67E22 100%);
+      --grad-soft: linear-gradient(135deg, #FFF0E8 0%, #FFE4CC 100%);
+      --shadow-sm: 0 4px 15px rgba(0,0,0,0.08);
+      --shadow-md: 0 10px 40px rgba(0,0,0,0.12);
+      --shadow-lg: 0 20px 60px rgba(0,0,0,0.18);
+      --radius:    18px;
+      --ease:      cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    /* =============================================
+       RESET & BASE
+    ============================================= */
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: var(--cream);
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+    a { text-decoration: none; color: inherit; }
+    img { max-width: 100%; height: auto; display: block; }
+    ul { list-style: none; }
+
+    /* =============================================
+       TYPOGRAPHY HELPERS
+    ============================================= */
+    h1, h2, h3, h4 { font-family: 'Playfair Display', serif; line-height: 1.2; }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--red);
+      margin-bottom: 0.75rem;
+    }
+    .eyebrow::before { content: ''; width: 28px; height: 2px; background: var(--grad); border-radius: 2px; }
+
+    .sec-title {
+      font-size: clamp(1.9rem, 4vw, 2.8rem);
+      color: var(--brown);
+      margin-bottom: 0.5rem;
+    }
+    .sec-title span { background: var(--grad); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+    .sec-sub { font-size: 0.95rem; color: var(--muted); margin-bottom: 3rem; max-width: 560px; font-weight: 300; }
+    .center { text-align: center; }
+    .center .sec-sub { margin-left: auto; margin-right: auto; }
+
+    /* =============================================
+       HEADER / NAV
+    ============================================= */
+    #hdr {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 900;
+      height: 68px;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 5%;
+      background: rgba(255, 248, 240, 0.96);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border-bottom: 1px solid rgba(192,57,43,0.1);
+      transition: box-shadow 0.3s var(--ease);
+    }
+    #hdr.scrolled { box-shadow: 0 4px 28px rgba(192,57,43,0.15); }
+
+    .logo { display: flex; align-items: center; gap: 10px; }
+    .logo-icon {
+      width: 42px; height: 42px;
+      background: var(--grad); border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.35rem; flex-shrink: 0;
+    }
+    .logo-name { font-family: 'Playfair Display', serif; }
+    .logo-name strong { display: block; font-size: 1.05rem; color: var(--red); line-height: 1.1; }
+    .logo-name small { font-size: 0.65rem; color: var(--muted); font-family: 'Poppins', sans-serif; font-weight: 400; letter-spacing: 1.5px; text-transform: uppercase; }
+
+    .nav-links { display: flex; align-items: center; gap: 2rem; }
+    .nav-links a {
+      font-size: 0.875rem; font-weight: 500; color: var(--brown);
+      position: relative; padding-bottom: 3px; transition: color 0.25s;
+    }
+    .nav-links a::after {
+      content: ''; position: absolute; bottom: 0; left: 0;
+      width: 0; height: 2px; background: var(--grad); border-radius: 2px; transition: width 0.3s var(--ease);
+    }
+    .nav-links a:hover { color: var(--red); }
+    .nav-links a:hover::after { width: 100%; }
+
+    .nav-wa {
+      background: var(--grad); color: var(--white) !important;
+      padding: 9px 22px; border-radius: 50px;
+      font-weight: 600 !important; font-size: 0.85rem !important;
+      transition: transform 0.25s, box-shadow 0.25s !important;
+      white-space: nowrap;
+    }
+    .nav-wa::after { display: none !important; }
+    .nav-wa:hover { transform: translateY(-2px) !important; box-shadow: 0 8px 22px rgba(192,57,43,0.4) !important; }
+
+    /* Hamburger */
+    .burger { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 4px; }
+    .burger span { width: 24px; height: 2px; background: var(--red); border-radius: 2px; transition: all 0.3s var(--ease); }
+
+    /* Mobile Nav Drawer */
+    #mob-nav {
+      display: none; position: fixed; top: 68px; left: 0; right: 0; z-index: 890;
+      background: var(--white);
+      box-shadow: 0 12px 32px rgba(0,0,0,0.12);
+      padding: 0 5%;
+      flex-direction: column;
+    }
+    #mob-nav.open { display: flex; }
+    #mob-nav a {
+      padding: 1rem 0; border-bottom: 1px solid #F0F0F0;
+      font-weight: 500; color: var(--brown); font-size: 0.95rem;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    #mob-nav a:last-child { border-bottom: none; color: #25D366; font-weight: 700; }
+
+    /* =============================================
+       HERO SECTION
+    ============================================= */
+    #home {
+      min-height: 100vh;
+      position: relative;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+    }
+
+    .hero-bg {
+      position: absolute; inset: 0;
+      background: url('https://images.unsplash.com/photo-1555244162-803834f70033?w=1920&q=80') center/cover no-repeat;
+      background-attachment: fixed;
+      transform: scale(1.05);
+      transition: transform 8s ease;
+    }
+    .hero-bg.loaded { transform: scale(1); }
+
+    .hero-overlay {
+      position: absolute; inset: 0;
+      background: linear-gradient(
+        120deg,
+        rgba(28, 10, 0, 0.88) 0%,
+        rgba(192, 57, 43, 0.75) 50%,
+        rgba(230, 126, 34, 0.55) 100%
+      );
+    }
+
+    .hero-inner {
+      position: relative; z-index: 1;
+      width: 100%; padding: 0 5%; padding-top: 68px;
+      display: flex; align-items: center; min-height: 100vh;
+    }
+
+    .hero-content { max-width: 680px; }
+
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 9px;
+      background: rgba(255,255,255,0.15);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255,255,255,0.25);
+      color: white; padding: 7px 18px; border-radius: 50px;
+      font-size: 0.78rem; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase;
+      margin-bottom: 1.75rem;
+      animation: fadeUp 0.7s var(--ease) both;
+    }
+    .live { width: 8px; height: 8px; background: #2ECC71; border-radius: 50%; animation: livepulse 1.8s infinite; }
+    @keyframes livepulse { 0%,100%{box-shadow:0 0 0 0 rgba(46,204,113,.6)} 60%{box-shadow:0 0 0 7px rgba(46,204,113,0)} }
+
+    .hero-title {
+      font-size: clamp(2.4rem, 5.5vw, 4.2rem);
+      color: white; font-weight: 800; line-height: 1.1;
+      margin-bottom: 1.25rem;
+      animation: fadeUp 0.7s var(--ease) 0.15s both;
+    }
+    .hero-title em { font-style: normal; color: var(--gold); text-shadow: 0 0 40px rgba(241,196,15,0.6); }
+
+    .hero-desc {
+      font-size: 1.05rem; color: rgba(255,255,255,0.88);
+      line-height: 1.85; margin-bottom: 2.5rem; font-weight: 300;
+      animation: fadeUp 0.7s var(--ease) 0.3s both;
+    }
+
+    .hero-btns {
+      display: flex; gap: 1rem; flex-wrap: wrap;
+      animation: fadeUp 0.7s var(--ease) 0.45s both;
+    }
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 14px 30px; border-radius: 50px;
+      font-weight: 600; font-size: 0.9rem;
+      transition: all 0.25s var(--ease); cursor: pointer; border: none;
+    }
+    .btn-light { background: white; color: var(--red); }
+    .btn-light:hover { transform: translateY(-3px); box-shadow: 0 15px 35px rgba(0,0,0,0.25); }
+    .btn-ghost { background: rgba(255,255,255,0.12); color: white; border: 1.5px solid rgba(255,255,255,0.4); }
+    .btn-ghost:hover { background: rgba(255,255,255,0.2); transform: translateY(-3px); }
+
+    /* Hero Stats (bottom-right) */
+    .hero-stats {
+      position: absolute; bottom: 50px; right: 5%; z-index: 1;
+      display: flex; gap: 2.5rem;
+      animation: fadeUp 0.8s var(--ease) 0.6s both;
+    }
+    .hero-stat { text-align: center; color: white; }
+    .hero-stat-num {
+      font-family: 'Playfair Display', serif; font-size: 2.1rem;
+      font-weight: 700; color: var(--gold); display: block; line-height: 1;
+    }
+    .hero-stat-lbl { font-size: 0.72rem; opacity: 0.8; text-transform: uppercase; letter-spacing: 1px; }
+
+    /* Scroll cue */
+    .scroll-cue {
+      position: absolute; bottom: 28px; left: 50%; transform: translateX(-50%);
+      z-index: 1; animation: bob 2.2s ease-in-out infinite;
+      display: flex; flex-direction: column; align-items: center; gap: 6px;
+    }
+    .scroll-cue span { font-size: 0.65rem; color: rgba(255,255,255,0.6); letter-spacing: 2px; text-transform: uppercase; }
+    .scroll-mouse {
+      width: 22px; height: 36px;
+      border: 2px solid rgba(255,255,255,0.5); border-radius: 11px; position: relative;
+    }
+    .scroll-mouse::before {
+      content: ''; position: absolute; top: 6px; left: 50%; transform: translateX(-50%);
+      width: 3px; height: 3px; background: white; border-radius: 50%;
+      animation: scrlmove 1.6s ease infinite;
+    }
+    @keyframes scrlmove { 0%{top:6px;opacity:1} 100%{top:20px;opacity:0} }
+    @keyframes bob { 0%,100%{transform:translateX(-50%) translateY(0)} 50%{transform:translateX(-50%) translateY(-8px)} }
+
+    /* =============================================
+       TRUST BAR
+    ============================================= */
+    .trust-bar {
+      background: var(--brown);
+      padding: 22px 5%;
+      display: flex; align-items: center; justify-content: center;
+      gap: 3rem; flex-wrap: wrap;
+    }
+    .trust-item { display: flex; align-items: center; gap: 10px; color: rgba(255,255,255,0.85); }
+    .trust-icon { font-size: 1.4rem; }
+    .trust-text strong { display: block; font-size: 0.88rem; font-weight: 600; }
+    .trust-text small { font-size: 0.72rem; color: rgba(255,255,255,0.5); }
+    .trust-sep { width: 1px; height: 36px; background: rgba(255,255,255,0.12); }
+
+    /* =============================================
+       GENERIC SECTION WRAPPER
+    ============================================= */
+    .sec { padding: 96px 5%; }
+    .sec-alt { background: white; }
+    .wrap { max-width: 1100px; margin: 0 auto; }
+
+    /* =============================================
+       PACKAGES
+    ============================================= */
+    .pkg-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.75rem;
+    }
+
+    .pkg-card {
+      background: white;
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      border: 1.5px solid #F0F0F0;
+      transition: transform 0.3s var(--ease), box-shadow 0.3s var(--ease), border-color 0.3s;
+      position: relative;
+    }
+    .pkg-card:hover { transform: translateY(-10px); box-shadow: var(--shadow-lg); border-color: transparent; }
+    .pkg-card.popular { border-color: var(--red); border-width: 2px; }
+
+    .pkg-ribbon {
+      position: absolute; top: 14px; right: 14px; z-index: 2;
+      background: var(--grad); color: white;
+      font-size: 0.7rem; font-weight: 700;
+      padding: 4px 13px; border-radius: 20px;
+      letter-spacing: 0.5px;
+    }
+
+    .pkg-visual {
+      width: 100%; height: 200px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 5rem; position: relative; overflow: hidden;
+    }
+    .pkg-visual::after {
+      content: ''; position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(0,0,0,0.2), transparent);
+    }
+
+    .pkg-body { padding: 1.6rem; }
+
+    .pkg-tag {
+      display: inline-block; background: var(--cream); color: var(--red);
+      padding: 3px 12px; border-radius: 20px;
+      font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px;
+      margin-bottom: 0.6rem;
+    }
+    .pkg-name { font-size: 1.35rem; color: var(--brown); margin-bottom: 0.2rem; }
+    .pkg-tagline { font-size: 0.82rem; color: var(--muted); margin-bottom: 1.1rem; }
+
+    .pkg-price { font-family: 'Playfair Display', serif; font-size: 1.9rem; font-weight: 700; color: var(--red); }
+    .pkg-price sup { font-size: 1rem; vertical-align: super; font-weight: 600; }
+    .pkg-price small { font-size: 0.82rem; font-weight: 400; color: var(--muted); font-family: 'Poppins', sans-serif; }
+    .pkg-min { font-size: 0.78rem; color: var(--green); font-weight: 600; margin-top: 0.25rem; margin-bottom: 1.1rem; }
+
+    .pkg-div { height: 1px; background: #F0F0F0; margin: 1.1rem 0; }
+
+    .pkg-list { display: flex; flex-direction: column; gap: 0; margin-bottom: 1.4rem; }
+    .pkg-list li {
+      display: flex; align-items: flex-start; gap: 9px;
+      font-size: 0.84rem; color: #555; padding: 5px 0;
+      border-bottom: 1px dashed #F5F5F5;
+    }
+    .pkg-list li:last-child { border-bottom: none; }
+
+    .chk {
+      width: 17px; height: 17px; flex-shrink: 0; margin-top: 1px;
+      background: var(--green); border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .chk::after { content: '✓'; color: white; font-size: 0.6rem; font-weight: 800; }
+
+    .pkg-btn {
+      width: 100%; display: flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 13px; border-radius: 10px;
+      background: var(--grad); color: white;
+      font-weight: 600; font-size: 0.88rem;
+      transition: all 0.25s var(--ease); cursor: pointer; border: none;
+    }
+    .pkg-btn:hover { opacity: 0.92; transform: translateY(-2px); box-shadow: 0 10px 28px rgba(192,57,43,0.38); }
+
+    /* =============================================
+       KEUNGGULAN (WHY US)
+    ============================================= */
+    .why-grid {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.25rem;
+    }
+    .why-card {
+      background: white; border-radius: var(--radius); padding: 2rem 1.5rem;
+      text-align: center; border: 1.5px solid #F0F0F0;
+      transition: all 0.3s var(--ease);
+    }
+    .why-card:hover { border-color: transparent; box-shadow: var(--shadow-md); transform: translateY(-6px); }
+    .why-icon {
+      width: 68px; height: 68px; background: var(--grad); border-radius: 18px;
+      display: flex; align-items: center; justify-content: center;
+      margin: 0 auto 1.2rem; font-size: 1.75rem;
+    }
+    .why-title { font-size: 1rem; color: var(--brown); margin-bottom: 0.5rem; }
+    .why-desc { font-size: 0.82rem; color: var(--muted); line-height: 1.65; }
+
+    /* =============================================
+       GALLERY
+    ============================================= */
+    #galeri { background: var(--brown); }
+    #galeri .sec-title { color: white; -webkit-text-fill-color: white; }
+    #galeri .sec-title .gld { color: var(--gold); -webkit-text-fill-color: var(--gold); background: none; }
+    #galeri .sec-sub { color: rgba(255,255,255,0.55); }
+
+    .gal-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      grid-template-rows: 230px 230px;
+      gap: 12px;
+    }
+    .gal-item {
+      border-radius: 14px; overflow: hidden;
+      position: relative; cursor: pointer;
+    }
+    .gal-item:nth-child(1) { grid-column: span 2; grid-row: span 2; }
+
+    .gal-img {
+      width: 100%; height: 100%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 4rem; transition: transform 0.5s var(--ease);
+    }
+    .gal-item:hover .gal-img { transform: scale(1.08); }
+
+    .gal-cap {
+      position: absolute; inset: 0;
+      background: linear-gradient(to top, rgba(0,0,0,0.72) 0%, transparent 55%);
+      display: flex; align-items: flex-end; padding: 1.2rem;
+      opacity: 0; transition: opacity 0.3s;
+    }
+    .gal-item:hover .gal-cap { opacity: 1; }
+    .gal-cap-text { color: white; font-size: 0.88rem; font-weight: 600; }
+    .gal-cap-tag {
+      display: inline-block; background: var(--grad);
+      color: white; font-size: 0.65rem; font-weight: 700; padding: 2px 9px;
+      border-radius: 10px; margin-bottom: 4px; margin-right: 6px;
+    }
+
+    /* =============================================
+       TESTIMONIALS
+    ============================================= */
+    .testi-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.4rem; }
+
+    .testi-card {
+      background: white; border-radius: var(--radius); padding: 1.9rem;
+      box-shadow: var(--shadow-sm); border: 1.5px solid #F0F0F0;
+      position: relative; transition: all 0.3s var(--ease);
+    }
+    .testi-card:hover { border-color: transparent; box-shadow: var(--shadow-md); transform: translateY(-6px); }
+    .testi-card.featured { background: var(--grad); border-color: transparent; }
+    .testi-card.featured .testi-text { color: rgba(255,255,255,0.9); }
+    .testi-card.featured .testi-name { color: white; }
+    .testi-card.featured .testi-sub { color: rgba(255,255,255,0.65); }
+
+    .big-quote {
+      font-family: Georgia, serif; font-size: 5rem; line-height: 1;
+      color: var(--red); opacity: 0.1;
+      position: absolute; top: 12px; right: 18px;
+    }
+    .testi-card.featured .big-quote { color: white; opacity: 0.2; }
+
+    .stars { display: flex; gap: 3px; margin-bottom: 0.9rem; }
+    .star { color: var(--gold); font-size: 1rem; }
+
+    .testi-text { font-size: 0.88rem; color: #555; line-height: 1.82; margin-bottom: 1.4rem; font-style: italic; }
+
+    .testi-author { display: flex; align-items: center; gap: 12px; }
+    .testi-avatar {
+      width: 46px; height: 46px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 700; font-size: 1.1rem; color: white; flex-shrink: 0;
+    }
+    .testi-name { font-size: 0.88rem; font-weight: 700; color: var(--brown); }
+    .testi-sub { font-size: 0.75rem; color: var(--muted); }
+    .testi-event {
+      display: inline-block; background: var(--cream); color: var(--red);
+      padding: 2px 9px; border-radius: 10px; font-size: 0.7rem; font-weight: 600; margin-top: 3px;
+    }
+
+    /* =============================================
+       CTA BAND
+    ============================================= */
+    .cta-band {
+      background: var(--grad); padding: 80px 5%; text-align: center;
+      position: relative; overflow: hidden;
+    }
+    .cta-band::before {
+      content: '🍽️'; font-size: 200px;
+      position: absolute; top: -40px; left: -40px; opacity: 0.06; pointer-events: none;
+    }
+    .cta-band::after {
+      content: '🍛'; font-size: 200px;
+      position: absolute; bottom: -40px; right: -40px; opacity: 0.06; pointer-events: none;
+    }
+    .cta-band h2 { font-size: clamp(1.8rem, 4vw, 2.8rem); color: white; margin-bottom: 0.75rem; }
+    .cta-band p { color: rgba(255,255,255,0.85); font-size: 1rem; margin-bottom: 2rem; }
+    .btn-cta-white {
+      display: inline-flex; align-items: center; gap: 10px;
+      padding: 16px 42px; background: white; color: var(--red);
+      border-radius: 50px; font-weight: 700; font-size: 1rem;
+      transition: all 0.25s var(--ease); box-shadow: 0 8px 28px rgba(0,0,0,0.2);
+    }
+    .btn-cta-white:hover { transform: translateY(-3px); box-shadow: 0 15px 42px rgba(0,0,0,0.28); }
+
+    /* =============================================
+       FOOTER
+    ============================================= */
+    footer { background: var(--dark); padding: 64px 5% 30px; }
+    .ft-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1.5fr; gap: 3rem; margin-bottom: 3rem; }
+
+    .ft-logo-name strong { color: var(--gold); }
+    .ft-logo-name small { color: rgba(255,255,255,0.4); }
+    .ft-desc { font-size: 0.83rem; color: rgba(255,255,255,0.45); line-height: 1.75; margin-top: 0.9rem; }
+    .ft-socials { display: flex; gap: 10px; margin-top: 1.5rem; }
+    .ft-social {
+      width: 38px; height: 38px; border-radius: 10px;
+      display: flex; align-items: center; justify-content: center; font-size: 1rem;
+      transition: transform 0.2s; cursor: pointer;
+    }
+    .ft-social:hover { transform: translateY(-3px); }
+    .soc-wa  { background: #25D366; }
+    .soc-ig  { background: linear-gradient(135deg,#E1306C,#833AB4); }
+    .soc-fb  { background: #1877F2; }
+
+    .ft-col h5 { font-size: 0.82rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1.5px; color: rgba(255,255,255,0.5); margin-bottom: 1.1rem; }
+    .ft-col ul { display: flex; flex-direction: column; gap: 0.65rem; }
+    .ft-col ul a { font-size: 0.84rem; color: rgba(255,255,255,0.5); transition: all 0.2s; display: flex; align-items: center; gap: 6px; }
+    .ft-col ul a:hover { color: var(--gold); padding-left: 4px; }
+
+    .ft-contact-item { display: flex; align-items: flex-start; gap: 11px; margin-bottom: 0.9rem; }
+    .ft-ci { width: 32px; height: 32px; background: rgba(255,255,255,0.07); border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 0.9rem; flex-shrink: 0; }
+    .ft-contact-item div strong { display: block; font-size: 0.82rem; color: rgba(255,255,255,0.75); }
+    .ft-contact-item div span { font-size: 0.8rem; color: rgba(255,255,255,0.4); }
+
+    .ft-bottom {
+      border-top: 1px solid rgba(255,255,255,0.07); padding-top: 1.5rem;
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.5rem;
+      font-size: 0.8rem; color: rgba(255,255,255,0.3);
+    }
+
+    /* =============================================
+       FLOATING WHATSAPP
+    ============================================= */
+    .wa-float {
+      position: fixed; bottom: 28px; right: 28px; z-index: 990;
+      display: flex; align-items: center; gap: 12px;
+      text-decoration: none;
+    }
+    .wa-label {
+      background: white; color: var(--brown);
+      padding: 8px 16px; border-radius: 50px; font-size: 0.8rem; font-weight: 600;
+      box-shadow: var(--shadow-md); white-space: nowrap;
+      opacity: 0; transform: translateX(12px); transition: all 0.3s var(--ease);
+      pointer-events: none;
+    }
+    .wa-float:hover .wa-label { opacity: 1; transform: translateX(0); }
+    .wa-circle {
+      width: 60px; height: 60px; background: #25D366; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center; font-size: 1.8rem;
+      box-shadow: 0 6px 28px rgba(37,211,102,0.55);
+      transition: all 0.25s; position: relative;
+    }
+    .wa-circle::before,
+    .wa-circle::after {
+      content: ''; position: absolute; inset: -4px;
+      border-radius: 50%; border: 2px solid rgba(37,211,102,0.5);
+      animation: wapulse 2.2s ease infinite;
+    }
+    .wa-circle::after { inset: -12px; border-color: rgba(37,211,102,0.25); animation-delay: 0.55s; }
+    .wa-float:hover .wa-circle { transform: scale(1.1); }
+    @keyframes wapulse { 0%{transform:scale(1);opacity:1} 100%{transform:scale(1.65);opacity:0} }
+
+    /* =============================================
+       ANIMATIONS
+    ============================================= */
+    @keyframes fadeUp { from{opacity:0;transform:translateY(28px)} to{opacity:1;transform:translateY(0)} }
+
+    /* =============================================
+       RESPONSIVE
+    ============================================= */
+    @media (max-width: 1024px) {
+      .pkg-grid { grid-template-columns: repeat(2, 1fr); }
+      .why-grid { grid-template-columns: repeat(2, 1fr); }
+      .gal-grid { grid-template-columns: repeat(3, 1fr); grid-template-rows: 200px 200px; }
+      .gal-item:nth-child(1) { grid-column: span 2; }
+      .testi-grid { grid-template-columns: repeat(2, 1fr); }
+      .ft-grid { grid-template-columns: 1fr 1fr; gap: 2rem; }
+    }
+
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .burger { display: flex; }
+      .hero-stats { display: none; }
+      .sec { padding: 72px 5%; }
+      .pkg-grid { grid-template-columns: 1fr; }
+      .why-grid { grid-template-columns: repeat(2, 1fr); }
+      .gal-grid { grid-template-columns: repeat(2, 1fr); grid-template-rows: 160px 160px 160px; }
+      .gal-item:nth-child(1) { grid-column: span 2; grid-row: span 1; }
+      .testi-grid { grid-template-columns: 1fr; }
+      .ft-grid { grid-template-columns: 1fr; gap: 1.75rem; }
+      .ft-bottom { flex-direction: column; text-align: center; }
+      .trust-sep { display: none; }
+      .trust-bar { gap: 1.25rem; }
+    }
+
+    @media (max-width: 480px) {
+      .hero-btns { flex-direction: column; }
+      .btn { justify-content: center; }
+      .why-grid { grid-template-columns: 1fr; }
+      .gal-grid { grid-template-columns: 1fr; grid-template-rows: auto; }
+      .gal-item { height: 190px; }
+      .gal-item:nth-child(1) { grid-column: span 1; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ===== HEADER ===== -->
+<header id="hdr">
+  <div class="logo">
+    <div class="logo-icon">🍽️</div>
+    <div class="logo-name">
+      <strong>Mama Cantik</strong>
+      <small>Catering · Pelaihari</small>
+    </div>
+  </div>
+
+  <div class="nav-links">
+    <a href="#home">Home</a>
+    <a href="#paket-menu">Paket Menu</a>
+    <a href="#galeri">Galeri</a>
+    <a href="#testimoni">Testimoni</a>
+    <a href="https://wa.me/6281234567890?text=Halo%20Mama%20Cantik%2C%20saya%20ingin%20konsultasi%20catering" class="nav-wa">📞 Pesan Sekarang</a>
+  </div>
+
+  <div class="burger" id="burger" onclick="toggleNav()">
+    <span></span><span></span><span></span>
+  </div>
+</header>
+
+<!-- Mobile Nav -->
+<nav id="mob-nav">
+  <a href="#home" onclick="closeNav()">🏠 Home</a>
+  <a href="#paket-menu" onclick="closeNav()">🍱 Paket Menu</a>
+  <a href="#galeri" onclick="closeNav()">📸 Galeri</a>
+  <a href="#testimoni" onclick="closeNav()">⭐ Testimoni</a>
+  <a href="https://wa.me/6281234567890" target="_blank" rel="noopener">💬 Chat WhatsApp Sekarang →</a>
+</nav>
+
+
+<!-- ===== HERO ===== -->
+<section id="home">
+  <div class="hero-bg" id="heroBg"></div>
+  <div class="hero-overlay"></div>
+
+  <div class="hero-inner">
+    <div class="hero-content">
+      <div class="hero-badge">
+        <span class="live"></span>
+        Catering Terpercaya Pelaihari
+      </div>
+
+      <h1 class="hero-title">
+        Sajian <em>Lezat</em> untuk<br>
+        Momen Spesial Anda
+      </h1>
+
+      <p class="hero-desc">
+        Kami menyajikan hidangan autentik nusantara dengan bahan-bahan segar
+        pilihan setiap hari. Dari pernikahan mewah, ulang tahun, hingga rapat
+        korporat — Catering Mama Cantik siap hadir dengan sepenuh hati.
+      </p>
+
+      <div class="hero-btns">
+        <a href="#paket-menu" class="btn btn-light">🍽️ Lihat Paket Kami</a>
+        <a href="https://wa.me/6281234567890?text=Halo%20Mama%20Cantik%2C%20saya%20mau%20konsultasi%20gratis" class="btn btn-ghost" target="_blank" rel="noopener">💬 Konsultasi Gratis</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-stats">
+    <div class="hero-stat">
+      <span class="hero-stat-num">500+</span>
+      <span class="hero-stat-lbl">Acara Sukses</span>
+    </div>
+    <div class="hero-stat">
+      <span class="hero-stat-num">10+</span>
+      <span class="hero-stat-lbl">Tahun Pengalaman</span>
+    </div>
+    <div class="hero-stat">
+      <span class="hero-stat-num">98%</span>
+      <span class="hero-stat-lbl">Kepuasan Klien</span>
+    </div>
+  </div>
+
+  <div class="scroll-cue">
+    <div class="scroll-mouse"></div>
+    <span>scroll</span>
+  </div>
+</section>
+
+
+<!-- ===== TRUST BAR ===== -->
+<div class="trust-bar">
+  <div class="trust-item">
+    <div class="trust-icon">🥬</div>
+    <div class="trust-text"><strong>Bahan Segar Setiap Hari</strong><small>Langsung dari pasar lokal</small></div>
+  </div>
+  <div class="trust-sep"></div>
+  <div class="trust-item">
+    <div class="trust-icon">👨‍🍳</div>
+    <div class="trust-text"><strong>Chef Berpengalaman</strong><small>10+ tahun keahlian masak</small></div>
+  </div>
+  <div class="trust-sep"></div>
+  <div class="trust-item">
+    <div class="trust-icon">🚚</div>
+    <div class="trust-text"><strong>Pengiriman Tepat Waktu</strong><small>100% on-time delivery</small></div>
+  </div>
+  <div class="trust-sep"></div>
+  <div class="trust-item">
+    <div class="trust-icon">✨</div>
+    <div class="trust-text"><strong>Standar Higienitas Tinggi</strong><small>Dapur bersih & tersertifikasi</small></div>
+  </div>
+</div>
+
+
+<!-- ===== PACKAGES ===== -->
+<section id="paket-menu" class="sec sec-alt">
+  <div class="wrap">
+    <div class="eyebrow">Pilihan Paket</div>
+    <h2 class="sec-title">Paket Menu <span>Terbaik Kami</span></h2>
+    <p class="sec-sub">Setiap paket diracik oleh chef berpengalaman menggunakan bahan segar pilihan dengan cita rasa autentik nusantara yang menggugah selera.</p>
+
+    <div class="pkg-grid">
+
+      <!-- Card 1: Nasi Kotak -->
+      <div class="pkg-card">
+        <div class="pkg-visual" style="background: linear-gradient(135deg,#FFF3E0,#FFE0B2);">🍱</div>
+        <div class="pkg-body">
+          <span class="pkg-tag">Ekonomis</span>
+          <h3 class="pkg-name">Paket Nasi Kotak</h3>
+          <p class="pkg-tagline">Praktis, mengenyangkan &amp; terjangkau untuk semua acara</p>
+          <div class="pkg-price"><sup>Rp</sup>25.000<small> / kotak</small></div>
+          <div class="pkg-min">✅ Minimum order 50 kotak</div>
+          <div class="pkg-div"></div>
+          <ul class="pkg-list">
+            <li><span class="chk"></span> Nasi Putih Pulen Premium</li>
+            <li><span class="chk"></span> Ayam Goreng Krispy / Bakar Kecap</li>
+            <li><span class="chk"></span> Tempe &amp; Tahu Bumbu Bali</li>
+            <li><span class="chk"></span> Sayur Urap / Tumis Kangkung</li>
+            <li><span class="chk"></span> Kerupuk Udang &amp; Sambal Spesial</li>
+            <li><span class="chk"></span> Air Mineral 330ml</li>
+            <li><span class="chk"></span> Kotak kemasan rapi &amp; higienis</li>
+          </ul>
+          <a href="https://wa.me/6281234567890?text=Halo%2C%20saya%20mau%20pesan%20Paket%20Nasi%20Kotak" class="pkg-btn" target="_blank" rel="noopener">
+            💬 Pesan via WhatsApp
+          </a>
+        </div>
+      </div>
+
+      <!-- Card 2: Prasmanan (POPULAR) -->
+      <div class="pkg-card popular">
+        <div class="pkg-ribbon">⭐ Terlaris</div>
+        <div class="pkg-visual" style="background: linear-gradient(135deg,#FCE4EC,#F8BBD0);">🍛</div>
+        <div class="pkg-body">
+          <span class="pkg-tag">Premium</span>
+          <h3 class="pkg-name">Paket Prasmanan</h3>
+          <p class="pkg-tagline">Mewah &amp; elegan untuk pernikahan dan acara formal</p>
+          <div class="pkg-price"><sup>Rp</sup>85.000<small> / pax</small></div>
+          <div class="pkg-min">✅ Minimum 100 pax</div>
+          <div class="pkg-div"></div>
+          <ul class="pkg-list">
+            <li><span class="chk"></span> Nasi Putih &amp; Nasi Kuning Spesial</li>
+            <li><span class="chk"></span> Ayam Goreng Kuning + Ayam Bakar</li>
+            <li><span class="chk"></span> Soto Banjar Autentik</li>
+            <li><span class="chk"></span> Rendang Daging Sapi Premium</li>
+            <li><span class="chk"></span> Ikan Bakar / Ikan Goreng Bumbu</li>
+            <li><span class="chk"></span> 3 Jenis Sayuran &amp; Lalapan Segar</li>
+            <li><span class="chk"></span> Aneka Sambal (3 varian)</li>
+            <li><span class="chk"></span> Dessert &amp; Buah Potong Segar</li>
+            <li><span class="chk"></span> Minuman (Teh Manis / Es Jeruk)</li>
+            <li><span class="chk"></span> Tim Pelayan Berseragam Rapi</li>
+            <li><span class="chk"></span> Setup &amp; Dekorasi Meja Prasmanan</li>
+          </ul>
+          <a href="https://wa.me/6281234567890?text=Halo%2C%20saya%20mau%20pesan%20Paket%20Prasmanan" class="pkg-btn" target="_blank" rel="noopener">
+            💬 Pesan via WhatsApp
+          </a>
+        </div>
+      </div>
+
+      <!-- Card 3: Snack Box -->
+      <div class="pkg-card">
+        <div class="pkg-visual" style="background: linear-gradient(135deg,#E8F5E9,#C8E6C9);">🧁</div>
+        <div class="pkg-body">
+          <span class="pkg-tag">Ringan</span>
+          <h3 class="pkg-name">Paket Snack Box</h3>
+          <p class="pkg-tagline">Sempurna untuk rapat, seminar &amp; coffee break</p>
+          <div class="pkg-price"><sup>Rp</sup>18.000<small> / box</small></div>
+          <div class="pkg-min">✅ Minimum order 30 box</div>
+          <div class="pkg-div"></div>
+          <ul class="pkg-list">
+            <li><span class="chk"></span> Kue Basah Tradisional (2 pcs)</li>
+            <li><span class="chk"></span> Risoles Mayo / Pastel / Lumpia</li>
+            <li><span class="chk"></span> Lemper Ayam / Ketan Isi</li>
+            <li><span class="chk"></span> Onde-onde / Klepon Pandan</li>
+            <li><span class="chk"></span> Donat Gula / Mini Brownies</li>
+            <li><span class="chk"></span> Air Mineral 330ml</li>
+            <li><span class="chk"></span> Box kemasan cantik &amp; rapi</li>
+          </ul>
+          <a href="https://wa.me/6281234567890?text=Halo%2C%20saya%20mau%20pesan%20Paket%20Snack%20Box" class="pkg-btn" target="_blank" rel="noopener">
+            💬 Pesan via WhatsApp
+          </a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ===== KEUNGGULAN ===== -->
+<section class="sec">
+  <div class="wrap">
+    <div class="center">
+      <div class="eyebrow" style="justify-content:center;">Keunggulan Kami</div>
+      <h2 class="sec-title">Mengapa Memilih <span>Mama Cantik?</span></h2>
+      <p class="sec-sub">Kepercayaan Anda adalah tanggung jawab kami. Setiap sajian dibuat dengan standar kualitas terbaik.</p>
+    </div>
+
+    <div class="why-grid">
+      <div class="why-card">
+        <div class="why-icon">🥬</div>
+        <h4 class="why-title">Bahan Segar Harian</h4>
+        <p class="why-desc">Belanja bahan segar setiap hari dari pasar lokal terpercaya. Tidak ada bahan yang disimpan lebih dari 24 jam.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-icon">👨‍🍳</div>
+        <h4 class="why-title">Chef Berpengalaman</h4>
+        <p class="why-desc">Tim chef dengan pengalaman lebih dari 10 tahun memasak berbagai masakan nusantara khas Kalimantan.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-icon">🚚</div>
+        <h4 class="why-title">Pengiriman On-Time</h4>
+        <p class="why-desc">Kami berkomitmen tiba tepat waktu sesuai jadwal acara Anda. Tidak ada keterlambatan, tidak ada alasan.</p>
+      </div>
+      <div class="why-card">
+        <div class="why-icon">🧼</div>
+        <h4 class="why-title">Higienitas Terjaga</h4>
+        <p class="why-desc">Seluruh proses memasak dalam dapur bersih dengan peralatan steril dan SOP higienitas ketat.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ===== GALLERY ===== -->
+<section id="galeri" class="sec">
+  <div class="wrap">
+    <div class="center">
+      <div class="eyebrow" style="justify-content:center;color:rgba(255,255,255,0.6);">Portfolio Kami</div>
+      <h2 class="sec-title">Galeri <span class="gld">Hasil Kerja Kami</span></h2>
+      <p class="sec-sub">Dokumentasi berbagai acara yang telah kami tangani dengan dedikasi penuh dan hasil memuaskan.</p>
+    </div>
+
+    <div class="gal-grid">
+      <div class="gal-item">
+        <div class="gal-img" style="height:100%;background:linear-gradient(135deg,#4A1500,#8B3A1A);">🍽️</div>
+        <div class="gal-cap">
+          <div>
+            <span class="gal-cap-tag">Pernikahan</span>
+            <div class="gal-cap-text">Resepsi Pernikahan Mewah · 500 Pax</div>
+          </div>
+        </div>
+      </div>
+      <div class="gal-item">
+        <div class="gal-img" style="height:100%;background:linear-gradient(135deg,#1A3C1A,#2E7D32);">🎂</div>
+        <div class="gal-cap">
+          <div>
+            <span class="gal-cap-tag">Ulang Tahun</span>
+            <div class="gal-cap-text">Pesta Ultah VIP · 150 Pax</div>
+          </div>
+        </div>
+      </div>
+      <div class="gal-item">
+        <div class="gal-img" style="height:100%;background:linear-gradient(135deg,#0D2640,#1565C0);">🏢</div>
+        <div class="gal-cap">
+          <div>
+            <span class="gal-cap-tag">Corporate</span>
+            <div class="gal-cap-text">Gathering Perusahaan · 300 Pax</div>
+          </div>
+        </div>
+      </div>
+      <div class="gal-item">
+        <div class="gal-img" style="height:100%;background:linear-gradient(135deg,#3C0D0D,#B71C1C);">🎊</div>
+        <div class="gal-cap">
+          <div>
+            <span class="gal-cap-tag">Syukuran</span>
+            <div class="gal-cap-text">Tasyakuran Keluarga · 100 Pax</div>
+          </div>
+        </div>
+      </div>
+      <div class="gal-item">
+        <div class="gal-img" style="height:100%;background:linear-gradient(135deg,#2C0D3C,#6A1B9A);">🌺</div>
+        <div class="gal-cap">
+          <div>
+            <span class="gal-cap-tag">Adat</span>
+            <div class="gal-cap-text">Pernikahan Adat Banjar · 400 Pax</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ===== TESTIMONIALS ===== -->
+<section id="testimoni" class="sec sec-alt">
+  <div class="wrap">
+    <div class="center">
+      <div class="eyebrow" style="justify-content:center;">Testimoni</div>
+      <h2 class="sec-title">Kata <span>Pelanggan Setia</span> Kami</h2>
+      <p class="sec-sub">Kepercayaan mereka adalah motivasi terbesar kami untuk terus berkembang dan berinovasi.</p>
+    </div>
+
+    <div class="testi-grid">
+
+      <div class="testi-card">
+        <div class="big-quote">"</div>
+        <div class="stars"><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span></div>
+        <p class="testi-text">"Alhamdulillah, Catering Mama Cantik benar-benar luar biasa! Semua tamu puas dengan makanannya. Rendang dagingnya empuk banget dan sambalnya mantap. Pasti akan pesan lagi untuk acara berikutnya!"</p>
+        <div class="testi-author">
+          <div class="testi-avatar" style="background:linear-gradient(135deg,#C0392B,#E67E22);">H</div>
+          <div>
+            <div class="testi-name">Hj. Siti Rahmah</div>
+            <div class="testi-sub">Pelaihari, Kalimantan Selatan</div>
+            <span class="testi-event">🎊 Resepsi Pernikahan</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="testi-card featured">
+        <div class="big-quote">"</div>
+        <div class="stars"><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span></div>
+        <p class="testi-text">"Sudah 3 kali order snack box buat rapat kantor, selalu on time dan masakannya enak-enak. Tim servicenya sangat profesional dan ramah. Harganya pun sangat worth it dengan kualitas segini!"</p>
+        <div class="testi-author">
+          <div class="testi-avatar" style="background:rgba(255,255,255,0.25);">A</div>
+          <div>
+            <div class="testi-name">Ahmad Fauzi, S.Kom</div>
+            <div class="testi-sub">Manager PT. Borneo Resources</div>
+            <span class="testi-event">🏢 Corporate Event</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="testi-card">
+        <div class="big-quote">"</div>
+        <div class="stars"><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span></div>
+        <p class="testi-text">"Makanannya fresh banget, bisa kerasa bahan-bahannya pilihan semua. Dekorasi meja prasmanannya cantik dan rapi. Banyak tamu yang nanya cateringnya dari mana. Recommended banget!"</p>
+        <div class="testi-author">
+          <div class="testi-avatar" style="background:linear-gradient(135deg,#27AE60,#2ECC71);">R</div>
+          <div>
+            <div class="testi-name">Rini Wahyuni</div>
+            <div class="testi-sub">Pelaihari, Kalimantan Selatan</div>
+            <span class="testi-event">🎂 Ulang Tahun ke-50</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="testi-card">
+        <div class="big-quote">"</div>
+        <div class="stars"><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span></div>
+        <p class="testi-text">"Soto Banjarnya autentik banget! Rasanya persis seperti masakan rumah. Pelayanannya sangat memuaskan, stafnya sopan dan sigap. Dijamin gak akan kecewa pesan di sini!"</p>
+        <div class="testi-author">
+          <div class="testi-avatar" style="background:linear-gradient(135deg,#6A1B9A,#AB47BC);">M</div>
+          <div>
+            <div class="testi-name">Muhammad Rizal</div>
+            <div class="testi-sub">Pelaihari, Kalimantan Selatan</div>
+            <span class="testi-event">🌟 Tasyakuran Rumah Baru</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="testi-card">
+        <div class="big-quote">"</div>
+        <div class="stars"><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span></div>
+        <p class="testi-text">"Pesan 300 nasi kotak buat acara khitanan putra kami. Semua kotak rapi, bersih, dan masakannya enak merata. Mama Cantik benar-benar amanah dan profesional. Terima kasih banyak!"</p>
+        <div class="testi-author">
+          <div class="testi-avatar" style="background:linear-gradient(135deg,#E67E22,#F39C12);">D</div>
+          <div>
+            <div class="testi-name">Drs. Bambang Santoso</div>
+            <div class="testi-sub">Pelaihari, Kalimantan Selatan</div>
+            <span class="testi-event">🎊 Acara Khitanan</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="testi-card">
+        <div class="big-quote">"</div>
+        <div class="stars"><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span><span class="star">★</span></div>
+        <p class="testi-text">"Kue-kue tradisionalnya enak banget dan ukurannya besar-besar. Snack box-nya cantik dan hygienis. Harganya terjangkau banget untuk kualitas sekelas ini. Sangat highly recommended!"</p>
+        <div class="testi-author">
+          <div class="testi-avatar" style="background:linear-gradient(135deg,#00838F,#26C6DA);">Y</div>
+          <div>
+            <div class="testi-name">Yunita Sari, SE</div>
+            <div class="testi-sub">Kepala Sekolah SDN Pelaihari</div>
+            <span class="testi-event">🏫 Perpisahan Sekolah</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ===== CTA BAND ===== -->
+<div class="cta-band">
+  <h2>Siap Memesan Catering<br>untuk Acara Anda? 🎉</h2>
+  <p>Hubungi kami sekarang dan dapatkan konsultasi menu <strong>GRATIS!</strong><br>Kami melayani 7 hari seminggu dari pagi hingga malam.</p>
+  <a href="https://wa.me/6281234567890?text=Halo%20Mama%20Cantik%2C%20saya%20mau%20konsultasi%20catering%20untuk%20acara%20saya" class="btn-cta-white" target="_blank" rel="noopener">
+    💬 Chat WhatsApp Sekarang
+  </a>
+</div>
+
+
+<!-- ===== FOOTER ===== -->
+<footer>
+  <div class="wrap">
+    <div class="ft-grid">
+
+      <div>
+        <div class="logo" style="margin-bottom:0.5rem;">
+          <div class="logo-icon">🍽️</div>
+          <div class="logo-name ft-logo-name">
+            <strong>Mama Cantik</strong>
+            <small>Catering · Pelaihari</small>
+          </div>
+        </div>
+        <p class="ft-desc">
+          Catering profesional terpercaya di Pelaihari, Kalimantan Selatan.
+          Melayani berbagai acara dengan sajian terbaik dan pelayanan dari hati
+          selama lebih dari 10 tahun.
+        </p>
+        <div class="ft-socials">
+          <a href="https://wa.me/6281234567890" class="ft-social soc-wa" title="WhatsApp" target="_blank" rel="noopener">📱</a>
+          <a href="#" class="ft-social soc-ig" title="Instagram">📷</a>
+          <a href="#" class="ft-social soc-fb" title="Facebook">👥</a>
+        </div>
+      </div>
+
+      <div class="ft-col">
+        <h5>Navigasi</h5>
+        <ul>
+          <li><a href="#home">→ Home</a></li>
+          <li><a href="#paket-menu">→ Paket Menu</a></li>
+          <li><a href="#galeri">→ Galeri Foto</a></li>
+          <li><a href="#testimoni">→ Testimoni</a></li>
+        </ul>
+      </div>
+
+      <div class="ft-col">
+        <h5>Layanan</h5>
+        <ul>
+          <li><a href="#paket-menu">→ Nasi Kotak</a></li>
+          <li><a href="#paket-menu">→ Prasmanan</a></li>
+          <li><a href="#paket-menu">→ Snack Box</a></li>
+          <li><a href="#">→ Catering Pernikahan</a></li>
+          <li><a href="#">→ Catering Harian</a></li>
+        </ul>
+      </div>
+
+      <div class="ft-col">
+        <h5>Kontak Kami</h5>
+        <div class="ft-contact-item">
+          <div class="ft-ci">📱</div>
+          <div><strong>WhatsApp / Telepon</strong><span>0812-3456-7890</span></div>
+        </div>
+        <div class="ft-contact-item">
+          <div class="ft-ci">📍</div>
+          <div><strong>Alamat</strong><span>Jl. Veteran No. 45, Pelaihari, Kalimantan Selatan 70814</span></div>
+        </div>
+        <div class="ft-contact-item">
+          <div class="ft-ci">🕐</div>
+          <div><strong>Jam Operasional</strong><span>Senin – Minggu, 06.00 – 21.00 WITA</span></div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="ft-bottom">
+      <span>© 2025 Catering Mama Cantik Pelaihari · Semua Hak Dilindungi.</span>
+      <span>Dibuat dengan ❤️ untuk UMKM Lokal Kalimantan Selatan</span>
+    </div>
+  </div>
+</footer>
+
+
+<!-- ===== FLOATING WHATSAPP ===== -->
+<a class="wa-float" href="https://wa.me/6281234567890?text=Halo%20Mama%20Cantik%2C%20saya%20mau%20pesan%20catering" target="_blank" rel="noopener" title="Chat WhatsApp">
+  <div class="wa-label">💬 Hubungi Kami via WA</div>
+  <div class="wa-circle">📱</div>
+</a>
+
+
+<!-- ===== JAVASCRIPT ===== -->
+<script>
+  /* Hamburger toggle */
+  function toggleNav() {
+    const nav = document.getElementById('mob-nav');
+    const b   = document.getElementById('burger');
+    const open = nav.classList.toggle('open');
+    const s = b.querySelectorAll('span');
+    s[0].style.transform = open ? 'rotate(45deg) translate(5px,5px)' : '';
+    s[1].style.opacity   = open ? '0' : '';
+    s[2].style.transform = open ? 'rotate(-45deg) translate(5px,-5px)' : '';
+  }
+  function closeNav() {
+    document.getElementById('mob-nav').classList.remove('open');
+    const s = document.getElementById('burger').querySelectorAll('span');
+    s[0].style.transform = s[2].style.transform = '';
+    s[1].style.opacity = '';
+  }
+  document.addEventListener('click', e => {
+    const nav = document.getElementById('mob-nav');
+    if (!nav.contains(e.target) && !document.getElementById('burger').contains(e.target)) closeNav();
+  });
+
+  /* Header shadow on scroll */
+  window.addEventListener('scroll', () => {
+    document.getElementById('hdr').classList.toggle('scrolled', window.scrollY > 40);
+  }, { passive: true });
+
+  /* Hero bg loaded class (parallax effect) */
+  window.addEventListener('load', () => {
+    document.getElementById('heroBg').classList.add('loaded');
+  });
+</script>
+</body>
+</html>
